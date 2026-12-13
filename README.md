@@ -1,16 +1,11 @@
-# website-v2
-My current personal website 
+# albertwt.github.io
 
-Edits so far:
-- hosted on albertwtang.com
-- added Google Analytics 
-- custom icons, links
-- added spacing, padding changes
-- customized sections, information
+Personal home page for Albert Tang, served by GitHub Pages at https://albertwt.github.io.
 
-In progress:
-- optimizing viewport on mobile, smaller screens than 11 inches 
-- improving load speed of the site by optimizing the code 
+- `index.html`: the whole page
+- `style.css`: all styling (light and dark mode)
+- `images/`: photos used on the page
 
-Important learning lessons:
-- aspect ratio for my curated images is 1.7:1 for height:width 
+No build step, framework or analytics. To update, edit `index.html` and push to `main`.
+
+Older versions of the site (2020–2024, HTML5 UP template) are in the git history.
