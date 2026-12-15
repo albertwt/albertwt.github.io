@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: the daily job shortlist agent · Albert Tang</title>
+  <meta name="description" content="How I built and evaluate a Claude agent that screens job postings every weekday morning.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="case">
+    <p class="back"><a href="index.html">← Albert Tang</a></p>
+    <h1>Case study: the daily job shortlist agent</h1>
+    <p class="lede">I built a Claude agent that screens job postings every weekday morning, and I evaluate it like any AI feature: every call it makes sits next to my own decision. Across 44 of my labeled calls it agrees with me 64% of the time, the rules it judges by have gone through six versions, and it found a role that got me a recruiter screen from a cold application.</p>
+
+    <!-- 2-minute walkthrough video goes here once recorded, e.g. an embedded Loom or YouTube link. -->
+
+    <h2>The problem</h2>
+    <p>Searching by hand was slow and still missed the roles that mattered. Three things made it hard:</p>
+    <ul>
+      <li><strong>Volume:</strong> each morning meant checking dozens of company job boards and searches, and most postings weren't a fit.</li>
+      <li><strong>Speed:</strong> good roles closed fast. One closed five days after posting, another about twelve, before I'd even read them.</li>
+      <li><strong>Stale listings:</strong> many job pages keep showing an Apply button after the role closes, so "looks open" and "is open" aren't the same thing.</li>
+    </ul>
+    <p>I wanted a first pass that ran without me, applied my criteria the same way every day, and got better as I corrected it.</p>
+
+    <h2>How it works</h2>
+    <p>It's a scheduled Claude agent that runs every weekday at 7:55 AM ET, with no code to host. Each run follows the same loop:</p>
+    <ol>
+      <li><strong>Find:</strong> pull live postings from company job boards and run about 30 searches for roles in my lanes.</li>
+      <li><strong>Confirm it's open:</strong> a role counts only if it appears in the company's own current job list. A job page with an Apply button isn't proof.</li>
+      <li><strong>Filter:</strong> drop roles that fail title, level or location rules.</li>
+      <li><strong>Judge fit:</strong> read the full posting, map its top three responsibilities to specific work I've done, check hard filters, and call it Apply, Maybe apply or Don't apply.</li>
+      <li><strong>Report and log:</strong> send me a ranked shortlist, and log every call to an eval log with its reasoning.</li>
+      <li><strong>Learn:</strong> I label its calls with my own decision. Patterns in the disagreements become rule changes, and each change ships as a new version.</li>
+    </ol>
+    <p>The judging rules live in one written doc that I edit directly, so changing the agent's behavior is a product decision, not a code change.</p>
+
+    <h2>How I evaluate it</h2>
+    <p>The agent agrees with my own decision on 28 of 44 labeled calls (64%). I treat that number the way I'd treat any AI feature's quality bar: as something to measure and improve, not a vanity stat.</p>
+    <ul>
+      <li><strong>Ground truth:</strong> every call the agent makes is logged next to my own decision (Apply, Maybe apply or Don't apply). Only calls the agent made alone count. Roles I graded together with Claude in chat, or found myself, are tagged separately and kept out of the score.</li>
+      <li><strong>Error analysis:</strong> when it misses, I tag why: dead posting, missed must-have, wrong level, missed good role.</li>
+      <li><strong>Versioned rules:</strong> the rules have gone through six versions since late September. Every row also records what the earlier rules would have said, so each change is measured against the old rules on the same roles.</li>
+      <li><strong>Unscoreable rows:</strong> if a posting closes before I can judge it, I mark it "can't evaluate" instead of guessing, so it doesn't distort the score.</li>
+    </ul>
+    <p class="limit">The honest limit: 44 labels is a small sample, and agreement only measures roles the agent showed me, not good ones it quietly passed on.</p>
+
+    <h2>What the evals changed</h2>
+    <p>Two fixes came straight from tagged misses, and one fix I liked never shipped because it failed a test against past labels.</p>
+    <p><strong>Fix 1: stop trusting "looks open."</strong> In October it recommended three roles at one company in two days, and all three had already closed. Their job pages still showed an Apply button. I stopped letting the model judge whether a role is open and made it a hard check against the company's own current job list.</p>
+    <p><strong>Fix 2: level as a hard filter.</strong> It said Apply to three Staff-level roles, and I turned down all three. Instead of hoping the model would weigh level better, I made it a rule: Staff and Principal titles are out.</p>
+    <p><strong>The fix I cut.</strong> Most remaining misses were the agent being too generous, so I proposed: "if its own reasoning names any gap, cap the role at Maybe." Before shipping, I ran it against my past labels. Four calls would have moved toward my decision, but seven correct calls would have flipped the wrong way, including the role that later got me a recruiter screen. I cut it and shipped a narrower version: only a missing <em>required</em> qualification caps a role at Maybe.</p>
+    <p>The lesson I'd bring to any AI feature: read the failures first, measure, and never ship a fix you haven't tested on real data.</p>
+
+    <h2>Results and what's next</h2>
+    <p>It runs every weekday without me, and it found a role I applied to cold that turned into a recruiter screen.</p>
+    <p>What's live now: every Monday the agent drafts rule suggestions from patterns in my disagreements, with evidence and a backtest against past labels. I approve or reject them; it never changes its own rules.</p>
+    <p>What I'd measure next:</p>
+    <ul>
+      <li><strong>What it misses:</strong> spot-check a sample of the roles it rejects, so the score covers good roles it passed on, not only the ones it showed me.</li>
+      <li><strong>Its share of my pipeline:</strong> how many of the roles I apply to it found, compared with roles I found myself.</li>
+    </ul>
+
+    <footer>
+      <a href="https://www.linkedin.com/in/albertwtang/">LinkedIn</a>
+      <a href="https://github.com/albertwt">GitHub</a>
+      <a href="mailto:albert.tang100@gmail.com">Email</a>
+    </footer>
+  </main>
+</body>
+</html>
