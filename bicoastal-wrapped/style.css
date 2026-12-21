@@ -45,3 +45,4 @@ footer p{color:var(--soft);font-size:14px;padding-bottom:40px;max-width:60em}
 .result .row{grid-template-columns:1fr auto;gap:4px 12px}.result .row .info{grid-column:1/-1}.result .edit{grid-template-columns:1fr 1fr;background:rgba(255,255,255,.5)}.result #rest summary{font-weight:500}
 .result .link{color:var(--ink)}.result #trips .btn{color:var(--ink)}
 .contact{margin-top:22px;font-size:17px}.contact a{color:var(--ink);font-weight:700}
+footer a{color:var(--cream)}
