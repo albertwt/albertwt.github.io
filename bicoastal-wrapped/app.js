@@ -41,8 +41,12 @@ After the CSV, list anything you were unsure about so I can check it.`;
     if (bad.length) $('msg').textContent = `We couldn’t find any flights in ${bad.join(', ')}. The file needs a header row with at least date, from and to.`;
     if (!got) return;
     
+    if (fresh && !$('a').value.trim() && !$('b').value.trim()) { // fill in the two places we see most; whichever you spend fewer days in is "the other place"
+      const wide = x => { const w = x && Calc.widen(Calc.place(x), S.trips); return w ? w.state : x; }, [x, y] = Calc.guess(S.trips).map(wide);
+      if (x && y) { const days = (h, o) => { const r = Calc.compute(S.trips, Calc.place(h), Calc.place(o)); return r.empty ? Infinity : r.days; };
+        [S.a, S.b] = days(x, y) <= days(y, x) ? [x, y] : [y, x]; $('a').value = S.a; $('b').value = S.b; } }
     S.made = false; $('result').hidden = true;
-    $('loaded').textContent = `We found ${plural(S.trips.length, 'flight')}${same ? `, ${same} already here` : ''}${missed ? `. ${plural(missed, 'line')} couldn’t be read` : ''}. Now tell us your two places.`; track('upload-' + [...kinds].join('-').toLowerCase());
+    $('loaded').textContent = `We found ${plural(S.trips.length, 'flight')}${same ? `, ${same} already here` : ''}${missed ? `. ${plural(missed, 'line')} couldn’t be read` : ''}. Change your two places if these aren’t right.`; track('upload-' + [...kinds].join('-').toLowerCase());
     $('work').hidden = false; update(); $('h-places').focus({ preventScroll: true }); $('work').scrollIntoView({ behavior: 'smooth' });
   };
   const read = files => Promise.all([...files].map(async f => ({ name: f.name, text: await f.text() }))).then(l => add(l)).catch(() => { $('msg').textContent = 'That file couldn’t be opened. Try exporting it again.'; });
