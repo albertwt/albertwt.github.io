@@ -110,7 +110,7 @@ After the CSV, list anything you were unsure about so I can check it.`;
       try { await d.save({ filename: 'bicoastal-wrapped.png', data: S.blob }); say('Saved. It’s ready for your Story.'); } catch (e) { if (!e || e.code !== 'declined') say('That didn’t save. ' + HOLD); }
       return;
     }
-    const a = document.createElement('a'); a.href = S.url; a.download = 'bicoastal-wrapped.png'; document.body.append(a); a.click(); a.remove(); say('Check your downloads. If nothing’s there: ' + HOLD);
+    const a = document.createElement('a'); a.href = S.url; a.download = 'bicoastal-wrapped.png'; document.body.append(a); a.click(); a.remove(); 
   };
   $('share').onclick = async () => { track('share'); try { await navigator.share({ files: [new File([S.blob], 'bicoastal-wrapped.png', { type: 'image/png' })] }); } catch (e) { if (e.name !== 'AbortError') say(HOLD); } };
 })();
