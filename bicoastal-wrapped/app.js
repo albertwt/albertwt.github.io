@@ -116,8 +116,9 @@ After the CSV, list anything you were unsure about so I can check it.`;
     }
     const a = document.createElement('a'); a.href = S.url; a.download = 'bicoastal-wrapped.png'; document.body.append(a); a.click(); a.remove(); 
   };
-  // Press-and-hold "Save to Photos" happens in the phone's own menu, so count the hold as the closest signal
-  let held = null, heldFor = null; const hold = () => { if (heldFor !== S.url) { heldFor = S.url; track('hold'); } };
+  // Saving the image happens in the phone's (or browser's) own menu, which the page can't see. Count opening that menu
+  // (press and hold on a phone, right-click on a computer) once per card, as the closest signal for a save.
+  let held = null, heldFor = null; const hold = () => { if (heldFor !== S.url) { heldFor = S.url; track('save-menu-opened'); } };
   $('card').addEventListener('touchstart', () => { clearTimeout(held); held = setTimeout(hold, 500); }, { passive: true });
   for (const ev of ['touchend', 'touchmove', 'touchcancel']) $('card').addEventListener(ev, () => clearTimeout(held), { passive: true });
   $('card').addEventListener('contextmenu', hold);
