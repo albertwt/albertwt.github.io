@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://albertwt.goatcounter.com; font-src 'self'; connect-src 'self' https://albertwt.goatcounter.com; base-uri 'none'; form-action 'none'">
+<title>Bicoastal Wrapped</title>
+<meta name="claude:search" content="Bicoastal Wrapped: a web tool that turns a flight history between two places into a Spotify-Wrapped-style picture for Instagram Stories. You upload a flight log, check the trips and save a tall, colourful card with days, crossings, top route and top airline. Travel recap, flight stats, year in review.">
+<meta name="description" content="Turn your flights between two places into a Wrapped-style card for your Story. Your flights never leave your browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="start" class="hero">
+    <div class="pitch">
+      <h1>Bicoastal Wrapped</h1>
+      <p class="lead">Uncover your bicoastal stats.</p>
+      <div id="drop" class="drop">
+        <input id="file" type="file" multiple accept=".csv,.txt,text/csv,text/plain,text/comma-separated-values">
+        <label for="file" class="btn main">Upload Flighty export</label>
+        <p>Other flight CSVs work too.</p>
+      </div>
+      <p id="msg" class="msg" role="alert"></p>
+      <div class="helps">
+        <details><summary>How do I export from Flighty?</summary>
+          <p>Open Flighty, go to Settings and look for the option to export your flights as a CSV. Save the file to your phone or send it to yourself, then upload it here. Flighty only exports flights it already has, so add older ones first or use the option below.</p></details>
+        <details id="ai"><summary>I don’t use Flighty</summary>
+          <p>If your AI assistant can read your email, give it this prompt. Save the file it gives you, then upload it above.</p>
+          <pre id="prompt" tabindex="0"></pre>
+          <button id="copy" class="btn" type="button">Copy the prompt</button>
+</details>
+      </div>
+      <p class="quiet">We don’t store any of your flight data.</p>
+    </div>
+    <figure><img src="example.jpg" width="540" height="960" alt="Example card: 420 days in California, 40 crossings, 23% of 5 years out west, top route JFK to SFO, top airline JetBlue, Redeye warrior, 6 in a row."></figure>
+  </section>
+
+  <div id="work" hidden>
+    <section class="band places"><div class="in">
+      <h2 tabindex="-1" id="h-places">Your two places</h2>
+      <p id="loaded"></p>
+      <div class="pair">
+        <div><label for="a">Home base</label><input id="a" list="spots" autocomplete="off" placeholder="For example, New York City"><p id="a-hit" class="hit"></p><button id="a-more" class="link" type="button" hidden></button></div>
+        <div><label for="b">The other place you visit</label><input id="b" list="spots" autocomplete="off" placeholder="For example, California or Houston"><p id="b-hit" class="hit"></p><button id="b-more" class="link" type="button" hidden></button></div>
+      </div>
+      <p class="hint">Type a city, a US state, a country, or airport codes like JFK, EWR.</p>
+      <datalist id="spots"></datalist>
+    </div></section>
+
+    <section class="band places go-band"><div class="in go"><button id="make" class="btn main" type="button">Make my card</button><p id="makemsg" class="msg" role="alert"></p></div></section>
+
+    <section id="result" class="band result" hidden><div class="in">
+      <div><h2 tabindex="-1" id="h-card">Your card</h2>
+        <div class="acts"><button id="save" class="btn main" type="button">Download PNG</button><button id="share" class="btn" type="button" hidden>Share or save to Photos</button></div>
+        <p id="savemsg" role="status">On a phone, you can also press and hold the card to save it. On a computer, right-click it.</p>
+        <p class="contact">Something look off, or have a question? Email me at <a href="mailto:albert.tang100@gmail.com">albert.tang100@gmail.com</a>.</p>
+      </div>
+      <img id="card" alt="">
+    </div></section>
+  </div>
+</main>
+<footer class="in"><p>Questions or something look off? Email <a href="mailto:albert.tang100@gmail.com">albert.tang100@gmail.com</a></p></footer>
+<script src="calc.js"></script>
+<script src="card.js"></script>
+<script src="app.js"></script>
+<script data-goatcounter="https://albertwt.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
