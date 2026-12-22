@@ -100,3 +100,11 @@ footer a { display: inline-flex; align-items: center; justify-content: center; w
 footer a:hover, footer a:focus-visible { color: var(--accent); }
 footer svg { width: 22px; height: 22px; fill: currentColor; }
 footer a:first-child { margin-left: -11px; }
+
+button[data-copy-email] { position: relative; font: inherit; cursor: pointer; }
+.email { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0; margin: -0.5rem 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.email svg { width: 1em; height: 1em; fill: currentColor; }
+footer button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); }
+footer button:hover, footer button:focus-visible { color: var(--accent); }
+button[data-done]::after { content: attr(data-done); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--text); color: var(--bg); font-size: 0.8rem; text-decoration: none; padding: 0.2rem 0.55rem; border-radius: 6px; pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
