@@ -61,7 +61,7 @@ h2 {
   border-bottom: 1px solid var(--line);
 }
 h3 { font-size: 1.1rem; margin: 0; }
-h3 span { font-weight: 400; color: var(--muted); }
+h3 span { font-weight: 400; color: var(--muted); white-space: nowrap; }
 
 .lede { font-size: 1.15rem; margin: 0 0 0.5rem; }
 .status { color: var(--muted); margin: 0; }
@@ -78,6 +78,14 @@ footer {
   border-top: 1px solid var(--line);
 }
 
+.jobs li + li { margin-top: 1.5rem; }
+.case h2 { margin-top: 2.5rem; }
+.case .back { font-size: 0.9rem; }
+.case ol, .case ul { padding-left: 1.25rem; }
+.case li { margin-bottom: 0.5rem; }
+.case .limit { color: var(--muted); }
+
+.old > details > summary { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
 .old h3 { margin: 1.5rem 0 0.25rem; }
 .old p { margin: 0 0 0.75rem; }
 .note { color: var(--muted); font-size: 0.9rem; }
@@ -86,3 +94,17 @@ footer {
 .cards a { font-weight: 600; margin-right: 0.25rem; }
 details { margin-top: 1.5rem; }
 summary { cursor: pointer; color: var(--muted); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+
+footer { gap: 0.5rem; }
+footer a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--muted); border-radius: 50%; }
+footer a:hover, footer a:focus-visible { color: var(--accent); }
+footer svg { width: 22px; height: 22px; fill: currentColor; }
+footer a:first-child { margin-left: -11px; }
+
+button[data-copy-email] { position: relative; font: inherit; cursor: pointer; }
+.email { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0; margin: -0.5rem 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.email svg { width: 1em; height: 1em; fill: currentColor; }
+footer button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); }
+footer button:hover, footer button:focus-visible { color: var(--accent); }
+button[data-done]::after { content: attr(data-done); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--text); color: var(--bg); font-size: 0.8rem; text-decoration: none; padding: 0.2rem 0.55rem; border-radius: 6px; pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: the daily job shortlist agent · Albert Tang</title>
+  <meta name="description" content="How I built and evaluate a Claude agent that screens job postings every weekday morning.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="case">
+    <p class="back"><a href="index.html">← Albert Tang</a></p>
+    <h1>Case study: the daily job shortlist agent</h1>
+    <p class="lede">I built a Claude agent that screens job postings every weekday morning, and I evaluate it like any AI feature: every call it makes sits next to my own decision. As of December 2026, it agrees with me on 64% of 44 labeled calls, the rules it judges by have gone through six versions, and it found a role that got me a recruiter screen from a cold application.</p>
+
+    <!-- 2-minute walkthrough video goes here once recorded, e.g. an embedded Loom or YouTube link. -->
+
+    <h2>The problem</h2>
+    <p>Searching by hand was slow and still missed the roles that mattered. Three things made it hard:</p>
+    <ul>
+      <li><strong>Volume:</strong> each morning meant checking dozens of company job boards and searches, and most postings weren't a fit.</li>
+      <li><strong>Speed:</strong> good roles closed fast. One closed five days after posting, another about twelve, before I'd even read them.</li>
+      <li><strong>Stale listings:</strong> many job pages keep showing an Apply button after the role closes, so "looks open" and "is open" aren't the same thing.</li>
+    </ul>
+    <p>I wanted a first pass that ran without me, applied my criteria the same way every day, and got better as I corrected it.</p>
+
+    <h2>How it works</h2>
+    <p>It's a scheduled Claude agent that runs every weekday at 7:55 AM ET, with no code to host. Each run follows the same loop:</p>
+    <ol>
+      <li><strong>Find:</strong> pull live postings from company job boards and run about 30 searches for roles in my lanes.</li>
+      <li><strong>Confirm it's open:</strong> a role counts only if it appears in the company's own current job list. A job page with an Apply button isn't proof.</li>
+      <li><strong>Filter:</strong> drop roles that fail title, level or location rules.</li>
+      <li><strong>Judge fit:</strong> read the full posting, map its top three responsibilities to specific work I've done, check hard filters, and call it Apply, Maybe apply or Don't apply.</li>
+      <li><strong>Report and log:</strong> send me a ranked shortlist, and log every call to an eval log with its reasoning.</li>
+      <li><strong>Learn:</strong> I label its calls with my own decision. Patterns in the disagreements become rule changes, and each change ships as a new version.</li>
+    </ol>
+    <p>The judging rules live in one written doc that I edit directly, so changing the agent's behavior is a product decision, not a code change.</p>
+
+    <h2>How I evaluate it</h2>
+    <p>The agent agrees with my own decision on 28 of 44 labeled calls (64%). I treat that number the way I'd treat any AI feature's quality bar: as something to measure and improve, not a vanity stat.</p>
+    <ul>
+      <li><strong>Ground truth:</strong> every call the agent makes is logged next to my own decision (Apply, Maybe apply or Don't apply). Only calls the agent made alone count. Roles I graded together with Claude in chat, or found myself, are tagged separately and kept out of the score.</li>
+      <li><strong>Error analysis:</strong> when it misses, I tag why: dead posting, missed must-have, wrong level, missed good role.</li>
+      <li><strong>Versioned rules:</strong> the rules have gone through six versions since late September. Every row also records what the earlier rules would have said, so each change is measured against the old rules on the same roles.</li>
+      <li><strong>Unscoreable rows:</strong> if a posting closes before I can judge it, I mark it "can't evaluate" instead of guessing, so it doesn't distort the score.</li>
+    </ul>
+    <p class="limit">The honest limit: 44 labels is a small sample, and agreement only measures roles the agent showed me, not good ones it quietly passed on.</p>
+
+    <h2>What the evals changed</h2>
+    <p>Two fixes came straight from tagged misses, and one fix I liked never shipped because it failed a test against past labels.</p>
+    <p><strong>Fix 1: stop trusting "looks open."</strong> In October it recommended three roles at one company in two days, and all three had already closed. Their job pages still showed an Apply button. I stopped letting the model judge whether a role is open and made it a hard check against the company's own current job list.</p>
+    <p><strong>Fix 2: level as a hard filter.</strong> It said Apply to three Staff-level roles, and I turned down all three. Instead of hoping the model would weigh level better, I made it a rule: Staff and Principal titles are out.</p>
+    <p><strong>The fix I cut.</strong> Most remaining misses were the agent being too generous, so I proposed: "if its own reasoning names any gap, cap the role at Maybe." Before shipping, I ran it against my past labels. Four calls would have moved toward my decision, but seven correct calls would have flipped the wrong way, including the role that later got me a recruiter screen. I cut it and shipped a narrower version: only a missing <em>required</em> qualification caps a role at Maybe.</p>
+    <p>The lesson I'd bring to any AI feature: read the failures first, measure, and never ship a fix you haven't tested on real data.</p>
+
+    <h2>Results and what's next</h2>
+    <p>It runs every weekday without me, and it found a role I applied to cold that turned into a recruiter screen.</p>
+    <p>What's live now: every Monday the agent drafts rule suggestions from patterns in my disagreements, with evidence and a backtest against past labels. I approve or reject them; it never changes its own rules.</p>
+    <p>What I'd measure next:</p>
+    <ul>
+      <li><strong>What it misses:</strong> spot-check a sample of the roles it rejects, so the score covers good roles it passed on, not only the ones it showed me.</li>
+      <li><strong>Its share of my pipeline:</strong> how many of the roles I apply to it found, compared with roles I found myself.</li>
+    </ul>
+
+    <footer>
+      <a href="https://www.linkedin.com/in/albertwtang/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <a href="https://github.com/albertwt" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      <a href="https://x.com/albytang" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+      <button type="button" data-copy-email aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></button>
+    </footer>
+  </main>
+  <p id="copy-status" class="sr-only" role="status"></p>
+  <script src="copy-email.js"></script>
+</body>
+</html>
