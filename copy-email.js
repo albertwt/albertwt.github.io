@@ -1,6 +1,8 @@
 // Buttons with data-copy-email copy the address instead of opening a mail app.
 {
-  const addr = 'albert.tang100@gmail.com';
+  // Kept in pieces so the full address never appears in the page code, where spam bots look for it.
+  const addr = ['albert.tang100', 'gmail.com'].join(String.fromCharCode(64));
+  for (const t of document.querySelectorAll('[data-email-text]')) t.textContent = addr;
   const status = document.getElementById('copy-status');
   for (const b of document.querySelectorAll('[data-copy-email]')) {
     b.addEventListener('click', async () => {
