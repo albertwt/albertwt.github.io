@@ -289,6 +289,8 @@
       if (am >= 40) styles.push({ id: 'early', name: 'Early bird', value: am + '% before 10am' });
       if (pm >= 50) styles.push({ id: 'night', name: 'Night owl', value: pm + '% after 6pm' });
     }
+    const quick = stays.filter(x => x.days <= 4).length; // short visits: median stay of 4 days or less
+    if (stays.length >= 3 && median(stays.map(x => x.days)) <= 4) styles.push({ id: 'quick', name: 'Quick-tripper', value: quick + ' trips of 4 days or less' });
     styles.push({ id: 'hours', name: 'Sky regular', value: '≈' + air.toLocaleString('en-US') + ' hours in the air' });
     // Words that depend on where the two places are.
     const mid = (p, d) => { const l = counted.map(c => c.dir[0] === p ? c.from : c.to).filter(c => AIR[c]); return l.reduce((s, c) => s + d(c), 0) / (l.length || 1); };
