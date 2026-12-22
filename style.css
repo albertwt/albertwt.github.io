@@ -94,3 +94,9 @@ footer {
 .cards a { font-weight: 600; margin-right: 0.25rem; }
 details { margin-top: 1.5rem; }
 summary { cursor: pointer; color: var(--muted); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+
+footer { gap: 0.5rem; }
+footer a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--muted); border-radius: 50%; }
+footer a:hover, footer a:focus-visible { color: var(--accent); }
+footer svg { width: 22px; height: 22px; fill: currentColor; }
+footer a:first-child { margin-left: -11px; }
