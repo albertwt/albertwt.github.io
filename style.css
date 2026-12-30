@@ -78,7 +78,7 @@ footer {
   border-top: 1px solid var(--line);
 }
 
-.jobs li + li { margin-top: 1.5rem; }
+.jobs > li + li { margin-top: 1.75rem; }
 .case h2 { margin-top: 2.5rem; }
 .case .back { font-size: 0.9rem; }
 .case ol, .case ul { padding-left: 1.25rem; }
@@ -108,3 +108,19 @@ footer button { display: inline-flex; align-items: center; justify-content: cent
 footer button:hover, footer button:focus-visible { color: var(--accent); }
 button[data-done]::after { content: attr(data-done); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--text); color: var(--bg); font-size: 0.8rem; text-decoration: none; padding: 0.2rem 0.55rem; border-radius: 6px; pointer-events: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.resume { margin: -0.25rem 0 1.25rem; color: var(--muted); font-size: 0.95rem; }
+.scope { color: var(--muted); margin: 0.25rem 0 1rem; }
+.jobs .when { color: var(--muted); font-size: 0.9rem; font-weight: 400; margin-left: 0.25rem; }
+.bul { padding-left: 1.1rem; margin: 0.25rem 0 1rem; }
+.bul li { margin-bottom: 0.35rem; }
+.edu { color: var(--muted); font-size: 0.95rem; margin-top: 1.5rem; }
+.arch { list-style: none; padding: 0; margin: 0; }
+.arch li { margin-bottom: 0.6rem; }
+.arch .date { display: inline-block; min-width: 4.75rem; color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.arch a { font-weight: 600; margin-right: 0.25rem; }
+.jobs h3 .role { display: block; white-space: normal; margin-top: 0.15rem; }
+.jobs .when { white-space: nowrap; }
+.jobs .title { font-weight: 600; margin: 1rem 0 0.2rem; }
+.jobs .title + p { margin-top: 0; }
+.jobs .title + .title { margin-top: 0.35rem; }
