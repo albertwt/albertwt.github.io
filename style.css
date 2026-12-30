@@ -121,3 +121,6 @@ button[data-done]::after { content: attr(data-done); position: absolute; bottom:
 .arch a { font-weight: 600; margin-right: 0.25rem; }
 .jobs h3 .role { display: block; white-space: normal; margin-top: 0.15rem; }
 .jobs .when { white-space: nowrap; }
+.jobs .title { font-weight: 600; margin: 1rem 0 0.2rem; }
+.jobs .title + p { margin-top: 0; }
+.jobs .title + .title { margin-top: 0.35rem; }
